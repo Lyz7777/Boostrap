@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Bootstrap JS Bundle (incluye Popper) -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>  
+        <!-- Font Awesome CSS -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Nunito:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header-clinica">
+  <div class="header-top">
+    <div class="logo-circle">
+      <img src="imgs/logo.png" alt="Logo Clínica Piedra Azul">
+    </div>
+    <h1 class="header-title">Clínica Piedra Azul</h1>
+  </div>
+  <div class="divider-line"></div>
+  <p class="header-tagline">
+    Atención médica integral en el corazón de la ciudad.<br>
+    Agenda tu cita hoy y experimenta un cuidado de calidad<br>
+    con nuestro equipo de profesionales dedicados a tu bienestar.
+  </p>
+  <div class="social-row">
+    <a href="" target="_blank" class="social-btn" title="LinkedIn">
+      <i class="fab fa-linkedin"></i>
+    </a>
+    <a href="" target="_blank" class="social-btn" title="GitHub">
+      <i class="fab fa-github"></i>
+    </a>
+    <a href="" class="social-btn" title="Email">
+      <i class="fas fa-envelope"></i>
+    </a>
+  </div>
+</header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-info">
+    <div class="container-fluid">      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+      data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#doctores">Doctores</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#agendamientoCitas">Agendamiento Citas</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- SECCIÓN 1: Carrusel de promociones -->
+<div class="container-fluid px-0" id="promociones">
+  <div id="carouselPromociones" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+    
+    <!-- Indicadores -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselPromociones" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#carouselPromociones" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#carouselPromociones" data-bs-slide-to="2"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner">
+      
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <img src="imgs/1.png" 
+             class="d-block w-100" alt="Promoción 1" style="max-height:800px; object-fit:cover;">
+        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+          <h5>🩺 Consulta General con 20% de descuento</h5>
+          <p>Válido durante todo el mes. ¡Agenda tu cita hoy!</p>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <img src="imgs/2.png" 
+             class="d-block w-100" alt="Promoción 2" style="max-height:800px; object-fit:cover;">
+        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+          <h5>🧠 Evaluación Neurológica Gratuita</h5>
+          <p>Para nuevos pacientes. Cupos limitados.</p>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <img src="imgs/3.png" 
+             class="d-block w-100" alt="Promoción 3" style="max-height:800px; object-fit:cover;">
+        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+          <h5>🍎 Plan Nutrición y Dietética Terapéutica</h5>
+          <p>Primera consulta con descuento especial del 30%.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Controles -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselPromociones" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselPromociones" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+  </div>
+</div> 
+
+  <!-- SECCIÓN 2: Doctores -->
+<div class="container-fluid mt-5" id="doctores">
+  <h1 class="mb-4">Doctores</h1>
+  <div class="row">
+
+    <!-- Barra lateral: col-12 en xs, col-sm-2, col-md-4 -->
+    <aside class="col-12 col-sm-2 col-md-4">
+      <h2>Especialidades</h2>
+      <ul class="list-group mb-3">
+        <li class="list-group-item list-group-item-action" onclick="mostrarEspecialidad('terapia')" style="cursor:pointer">Terapia Neural</li>
+        <li class="list-group-item list-group-item-action" onclick="mostrarEspecialidad('quiropraxia')" style="cursor:pointer">Quiropraxia</li>
+        <li class="list-group-item list-group-item-action" onclick="mostrarEspecialidad('fisioterapia')" style="cursor:pointer">Fisioterapia</li>
+        <li class="list-group-item list-group-item-action" onclick="mostrarEspecialidad('nutricion')" style="cursor:pointer">Nutrición y Dietética Terapéutica</li>
+        <li class="list-group-item list-group-item-action" onclick="mostrarEspecialidad('cardiologia')" style="cursor:pointer">Cardiología</li>
+        <li class="list-group-item list-group-item-action" onclick="mostrarEspecialidad('neurologia')" style="cursor:pointer">Neurología</li>
+        <li class="list-group-item list-group-item-action" onclick="mostrarEspecialidad('pediatria')" style="cursor:pointer">Pediatría</li>
+        <li class="list-group-item list-group-item-action" onclick="mostrarEspecialidad('psicologia')" style="cursor:pointer">Psicología</li>
+        <li class="list-group-item list-group-item-action" onclick="mostrarEspecialidad('traumatologia')" style="cursor:pointer">Traumatología</li>
+        <li class="list-group-item list-group-item-action" onclick="mostrarEspecialidad('oftalmologia')" style="cursor:pointer">Oftalmología</li>
+      </ul>
+
+      <!-- Descripción dinámica de especialidad -->
+      <div id="descripcionEspecialidad" class="alert alert-info d-none"></div>
+    </aside>
+
+    <!-- Sección médicos: col-12 en xs, col-sm-10, col-md-8 -->
+    <main class="col-12 col-sm-10 col-md-8">
+      <h2>Doctores Destacados</h2>
+      <div class="row g-3">
+
+        <!-- Cada carta: col-6 pequeño, col-4 mediano, col-3 grande -->
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card h-100 border">
+            <img src="imgs/Doctora1.png" class="card-img-top img-fluid" alt="Dra. Cambelly Anthonia">
+            <div class="card-body">
+              <h5 class="card-title">Dra. Cambelly Anthonia</h5>
+              <p class="card-text text-muted">Cardiología</p>
+              <p class="card-text"><small>Sub-esp: Cardiología Intervencionista</small></p>
+              <p class="card-text fst-italic">"Tu corazón es mi prioridad."</p>
+              <a href="#agendamientoCitas" class="btn btn-primary btn-sm w-100">Agendar Cita</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card h-100 border">
+            <img src="imgs/Doctor2.png" class="card-img-top img-fluid" alt="Dr. Joe McLister">
+            <div class="card-body">
+              <h5 class="card-title">Dr. Joe McLister</h5>
+              <p class="card-text text-muted">Neurología</p>
+              <p class="card-text"><small>Sub-esp: Neurología Clínica</small></p>
+              <p class="card-text fst-italic">"La mente sana mueve el mundo."</p>
+              <a href="#agendamientoCitas" class="btn btn-primary btn-sm w-100">Agendar Cita</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card h-100 border">
+            <img src="imgs/Doctor3.png" class="card-img-top img-fluid" alt="Dr. Eddie Vembar">
+            <div class="card-body">
+              <h5 class="card-title">Dr. Eddie Vembar</h5>
+              <p class="card-text text-muted">Oftalmología</p>
+              <p class="card-text"><small>Sub-esp: Cirugía Refractiva</small></p>
+              <p class="card-text fst-italic">"Ver bien es vivir mejor."</p>
+              <a href="#agendamientoCitas" class="btn btn-primary btn-sm w-100">Agendar Cita</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card h-100 border">
+            <img src="imgs/Doctora4.png" class="card-img-top img-fluid" alt="Dra. Talia Wender">
+            <div class="card-body">
+              <h5 class="card-title">Dra. Talia Wender</h5>
+              <p class="card-text text-muted">Traumatología</p>
+              <p class="card-text"><small>Sub-esp: Ortopedia Deportiva</small></p>
+              <p class="card-text fst-italic">"Recupera tu movimiento."</p>
+              <a href="#agendamientoCitas" class="btn btn-primary btn-sm w-100">Agendar Cita</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card h-100 border">
+            <img src="imgs/Doctora5.png" class="card-img-top img-fluid" alt="Dra. Itzel Manguir">
+            <div class="card-body">
+              <h5 class="card-title">Dra. Itzel Manguir</h5>
+              <p class="card-text text-muted">Pediatría</p>
+              <p class="card-text"><small>Sub-esp: Neonatología</small></p>
+              <p class="card-text fst-italic">"Cada niño merece lo mejor."</p>
+              <a href="#agendamientoCitas" class="btn btn-primary btn-sm w-100">Agendar Cita</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card h-100 border">
+            <img src="imgs/Doctor6.png" class="card-img-top img-fluid" alt="Dr. John Smith">
+            <div class="card-body">
+              <h5 class="card-title">Dr. John Smith</h5>
+              <p class="card-text text-muted">Fisioterapia</p>
+              <p class="card-text"><small>Sub-esp: Fisioterapia Deportiva</small></p>
+              <p class="card-text fst-italic">"Comprometido con tu recuperación."</p>
+              <a href="#agendamientoCitas" class="btn btn-primary btn-sm w-100">Agendar Cita</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card h-100 border">
+            <img src="imgs/Doctor7.png" class="card-img-top img-fluid" alt="Dr. Gael Merk">
+            <div class="card-body">
+              <h5 class="card-title">Dr. Gael Merk</h5>
+              <p class="card-text text-muted">Nutrición</p>
+              <p class="card-text"><small>Sub-esp: Dietética Terapéutica</small></p>
+              <p class="card-text fst-italic">"Un alimento sano alarga la vida."</p>
+              <a href="#agendamientoCitas" class="btn btn-primary btn-sm w-100">Agendar Cita</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card h-100 border">
+            <img src="imgs/Doctora8.png" class="card-img-top img-fluid" alt="Dra. Alli Samthara">
+            <div class="card-body">
+              <h5 class="card-title">Dra. Alli Samthara</h5>
+              <p class="card-text text-muted">Psicología</p>
+              <p class="card-text"><small>Sub-esp: Terapia Cognitivo-Conductual</small></p>
+              <p class="card-text fst-italic">"La salud mental importa."</p>
+              <a href="#agendamientoCitas" class="btn btn-primary btn-sm w-100">Agendar Cita</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card h-100 border">
+            <img src="imgs/Doctor9.png" class="card-img-top img-fluid" alt="Dr. Ronny Trhankers">
+            <div class="card-body">
+              <h5 class="card-title">Dr. Ronny Trhankers</h5>
+              <p class="card-text text-muted">Oftalmología</p>
+              <p class="card-text"><small>Sub-esp: Cirugía</small></p>
+              <p class="card-text fst-italic">"Ojos sanos, vida saludable."</p>
+              <a href="#agendamientoCitas" class="btn btn-primary btn-sm w-100">Agendar Cita</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card h-100 border">
+            <img src="imgs/Doctora10.png" class="card-img-top img-fluid" alt="Dra. Alli Samthara">
+            <div class="card-body">
+              <h5 class="card-title">Dra. Alli Samthara</h5>
+              <p class="card-text text-muted">Traumatología</p>
+              <p class="card-text"><small>Sub-esp: Terapia Física</small></p>
+              <p class="card-text fst-italic">"Primero tu, y luego el mundo."</p>
+              <a href="#agendamientoCitas" class="btn btn-primary btn-sm w-100">Agendar Cita</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+
+  <div class="container-fluid" id="agendamientoCitas">    
+      <h1>Agendamiento Citas</h1> 
+      <h2 class="text-center mb-4">Formulario para el agendamiento de una cita </h2>
+      <p class="lead">
+          A continuación se presenta el formulario para agendar una cita médica.
+      </p>
+  
+      <form id="formularioCita" onsubmit="return validarFormulario()">
+          
+          <!-- Tipo de Identificación -->
+          <div class="mb-3">
+              <label for="identificacion" class="form-label">Tipo de Identificación:</label>
+              <select id="identificacion" name="tipo-identificacion" class="form-select">
+                  <option value="" disabled selected>Seleccione un tipo de identificación</option>
+                  <option value="cc">Cédula de Ciudadanía</option>
+                  <option value="ti">Tarjeta de Identidad</option>
+                  <option value="ce">Cédula de Extranjería</option>
+                  <option value="pas">Pasaporte</option>
+              </select>
+              <label class="text-danger form-text" id="errorTipoIdentificacion"></label><br>
+          </div>    
+          
+          <div class="mb-3">
+              <label for="numero-identificacion" class="form-label">Número de Identificación:</label>
+              <input type="text" id="numero-identificacion" name="numero-identificacion" class="form-control" placeholder="Número de identificación">
+              <label class="text-danger form-text" id="errorNumeroIdentificacion"></label><br>
+          </div>    
+          
+          <div class="mb-3">
+              <label for="nombres" class="form-label">Nombres:</label>
+              <input type="text" id="nombres" name="nombres" class="form-control" placeholder="Nombres del usuario">
+              <label class="text-danger form-text" id="errorNombres"></label><br>
+          </div>    
+          
+          <div class="mb-3">
+              <label for="apellidos" class="form-label">Apellidos:</label>
+              <input type="text" id="apellidos" name="apellidos" class="form-control" placeholder="Apellidos del usuario" >
+              <label class="text-danger form-text" id="errorApellidos"></label><br>
+          </div>    
+          
+          <div class="mb-3">
+              <label for="correo-electronico" class="form-label">Correo Electrónico:</label>
+              <input type="email" id="correo-electronico" name="correo-electronico" class="form-control" placeholder="correo@ejemplo.com" >
+              <label class="text-danger form-text" id="errorCorreo"></label><br>
+          </div>    
+          
+          <fieldset class="mb-3">
+              <legend class="form-label">Género:</legend>
+              <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" id="femenino" name="genero" value="femenino" >
+                  <label class="form-check-label" for="femenino">Femenino</label>
+              </div>
+              <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" id="masculino" name="genero" value="masculino">
+                  <label class="form-check-label" for="masculino">Masculino</label>
+              </div>
+              <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" id="otro" name="genero" value="otro">
+                  <label class="form-check-label" for="otro">Otro</label>
+              </div>
+              <label class="text-danger form-text" id="errorGenero"></label><br>
+          </fieldset>
+              
+          <div class="mb-3">
+              <label for="fecha-nacimiento" class="form-label">Fecha de Nacimiento:</label>
+              <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" class="form-control" >                
+          </div>    
+          
+          <div class="d-flex justify-content-start">
+              <button type="submit" id="btnRegistrar" class="btn btn-primary">Registrar</button>
+          </div>
+    </form>  
+  </div>
+
+<script>
+  // ── Especialidades ──────────────────────────────────────────
+  const descripciones = {
+    terapia:     "La Terapia Neural regula el sistema nervioso mediante anestésicos locales aplicados en puntos específicos del cuerpo.",
+    quiropraxia: "La Quiropraxia trata trastornos del sistema musculoesquelético, especialmente de la columna, mediante ajustes manuales.",
+    fisioterapia:"La Fisioterapia usa ejercicio, masaje y técnicas físicas para rehabilitar lesiones y mejorar la movilidad.",
+    nutricion:   "La Nutrición y Dietética Terapéutica diseña planes alimentarios personalizados para tratar y prevenir enfermedades.",
+    cardiologia: "La Cardiología se enfoca en el diagnóstico y tratamiento de enfermedades del corazón y sistema circulatorio.",
+    neurologia:  "La Neurología estudia y trata enfermedades del sistema nervioso central y periférico.",
+    pediatria:   "La Pediatría se ocupa de la salud integral de niños y adolescentes desde el nacimiento.",
+    psicologia:  "La Psicología clínica evalúa y trata trastornos mentales, emocionales y del comportamiento.",
+    traumatologia:"La Traumatología se especializa en lesiones del sistema musculoesquelético, como fracturas y esguinces.",
+    oftalmologia:"La Oftalmología diagnostica y trata enfermedades de los ojos y problemas de visión."
+  };
+
+  function mostrarEspecialidad(clave) {
+    const div = document.getElementById('descripcionEspecialidad');
+    div.textContent = descripciones[clave] || '';
+    div.classList.remove('d-none');
+  }
+
+  // ── Validaciones del formulario ─────────────────────────────
+  function validarCampo(id, errorId, mensaje, condicion) {
+    const error = document.getElementById(errorId);
+    if (condicion) {
+      error.textContent = mensaje;
+      return false;
+    }
+    error.textContent = '';
+    return true;
+  }
+
+  function validarFormulario() {
+    let valido = true;
+
+    // Tipo de identificación
+    const tipoId = document.getElementById('identificacion').value;
+    valido &= validarCampo('identificacion', 'errorTipoIdentificacion',
+      'Seleccione un tipo de identificación.', !tipoId);
+
+    // Número de identificación
+    const numId = document.getElementById('numero-identificacion').value.trim();
+    valido &= validarCampo('numero-identificacion', 'errorNumeroIdentificacion',
+      'Ingrese el número de identificación.', !numId);
+
+    // Nombres
+    const nombres = document.getElementById('nombres').value.trim();
+    valido &= validarCampo('nombres', 'errorNombres',
+      'Ingrese sus nombres.', !nombres);
+
+    // Apellidos
+    const apellidos = document.getElementById('apellidos').value.trim();
+    valido &= validarCampo('apellidos', 'errorApellidos',
+      'Ingrese sus apellidos.', !apellidos);
+
+    // Correo
+    const correo = document.getElementById('correo-electronico').value.trim();
+    const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    valido &= validarCampo('correo-electronico', 'errorCorreo',
+      'Ingrese un correo electrónico válido.', !regexCorreo.test(correo));
+
+    // Género
+    const genero = document.querySelector('input[name="genero"]:checked');
+    valido &= validarCampo(null, 'errorGenero',
+      'Seleccione un género.', !genero);
+
+    if (valido) alert('✅ ¡Registro exitoso! Recibirá un correo de confirmación.');
+    return false;
+  }
+
+  // Validación al perder el foco (blur) en cada campo
+  document.getElementById('numero-identificacion').addEventListener('blur', () => {
+    const v = document.getElementById('numero-identificacion').value.trim();
+    document.getElementById('errorNumeroIdentificacion').textContent = v ? '' : 'Ingrese el número de identificación.';
+  });
+  document.getElementById('nombres').addEventListener('blur', () => {
+    const v = document.getElementById('nombres').value.trim();
+    document.getElementById('errorNombres').textContent = v ? '' : 'Ingrese sus nombres.';
+  });
+  document.getElementById('apellidos').addEventListener('blur', () => {
+    const v = document.getElementById('apellidos').value.trim();
+    document.getElementById('errorApellidos').textContent = v ? '' : 'Ingrese sus apellidos.';
+  });
+  document.getElementById('correo-electronico').addEventListener('blur', () => {
+    const v = document.getElementById('correo-electronico').value.trim();
+    const r = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    document.getElementById('errorCorreo').textContent = r.test(v) ? '' : 'Correo inválido.';
+  });
+</script>
+
+  <footer class="text-center text-lg-start mt-5">
+    <div class ="container d-flex justify-content-center py-4">
+        <button type="button" class="btn btn-primary btn-lg btn-floating mx-2">
+            <i class="fab fa-facebook fa-3x" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn-primary btn-lg btn-floating mx-2">
+            <i class="fab fa-twitter fa-3x" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn-primary btn-lg btn-floating mx-2">
+            <i class="fab fa-linkedin fa-3x" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn-primary btn-lg btn-floating mx-2">
+            <i class="fab fa-instagram fa-3x" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn-primary btn-lg btn-floating mx-2">
+                <i class="fab fa-youtube fa-3x" aria-hidden="true"></i>
+        </button>
+        <button>
+            <a href="https://www.unicauca.edu.co/" class="text-white">Visita nuestra página web</a>
+        </button>
+    </div>
+    <div class="text-center text-white p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+        © 2024 Copyright:
+        <a class="text-white" href="https://www.unicauca.edu.co/">Universidad del Cauca</a>
+      </div>
+      <!-- Copyright -->
+    
+
+  </footer>
+
+</body>
+</html>
