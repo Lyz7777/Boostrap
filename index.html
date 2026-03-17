@@ -331,7 +331,14 @@
               <label for="correo-electronico" class="form-label">Correo Electrónico:</label>
               <input type="email" id="correo-electronico" name="correo-electronico" class="form-control" placeholder="correo@ejemplo.com" >
               <label class="text-danger form-text" id="errorCorreo"></label><br>
-          </div>    
+          </div>
+
+          <!-- Confirmar Correo Electrónico -->
+          <div class="mb-3">
+              <label for="confirmar-correo-electronico" class="form-label">Confirmar Correo Electrónico:</label>
+              <input type="email" id="confirmar-correo-electronico" name="confirmar-correo-electronico" class="form-control" placeholder="Repita su correo electrónico">
+              <label class="text-danger form-text" id="errorConfirmarCorreo"></label><br>
+          </div>
           
           <fieldset class="mb-3">
               <legend class="form-label">Género:</legend>
@@ -422,6 +429,18 @@
     valido &= validarCampo('correo-electronico', 'errorCorreo',
       'Ingrese un correo electrónico válido.', !regexCorreo.test(correo));
 
+    // Confirmar correo
+    const confirmarCorreo = document.getElementById('confirmar-correo-electronico').value.trim();
+    if (!confirmarCorreo) {
+      document.getElementById('errorConfirmarCorreo').textContent = 'Confirme su correo electrónico.';
+      valido = false;
+    } else if (correo !== confirmarCorreo) {
+      document.getElementById('errorConfirmarCorreo').textContent = 'Los correos no coinciden.';
+      valido = false;
+    } else {
+      document.getElementById('errorConfirmarCorreo').textContent = '';
+    }
+
     // Género
     const genero = document.querySelector('input[name="genero"]:checked');
     valido &= validarCampo(null, 'errorGenero',
@@ -448,6 +467,17 @@
     const v = document.getElementById('correo-electronico').value.trim();
     const r = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     document.getElementById('errorCorreo').textContent = r.test(v) ? '' : 'Correo inválido.';
+  });
+  document.getElementById('confirmar-correo-electronico').addEventListener('blur', () => {
+    const correo = document.getElementById('correo-electronico').value.trim();
+    const confirmar = document.getElementById('confirmar-correo-electronico').value.trim();
+    if (!confirmar) {
+      document.getElementById('errorConfirmarCorreo').textContent = 'Confirme su correo electrónico.';
+    } else if (correo !== confirmar) {
+      document.getElementById('errorConfirmarCorreo').textContent = 'Los correos no coinciden.';
+    } else {
+      document.getElementById('errorConfirmarCorreo').textContent = '';
+    }
   });
 </script>
 
